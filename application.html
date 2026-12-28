@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Training Application | GieTech Kano</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body class="portal-body">
+
+
+  <!-- HEADER -->
+
+  <header class="portal-header">
+
+    <a class="brand" href="index.html">
+
+      <span class="brand-mark">G</span>
+
+      <span>
+        GieTech
+        <small>KANO</small>
+      </span>
+
+    </a>
+
+    <button
+      id="logout"
+      class="btn btn-outline btn-small"
+      type="button">
+
+      Sign out
+
+    </button>
+
+  </header>
+
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="portal-main">
+
+
+    <div class="portal-title">
+
+      <span class="eyebrow">
+        Student application
+      </span>
+
+      <h1>Apply for a training programme</h1>
+
+      <p>
+        Complete all required fields. You can check your
+        application status from your dashboard.
+      </p>
+
+    </div>
+
+
+
+    <!-- APPLICATION FORM -->
+
+    <form
+      id="applicationForm"
+      class="form-card wide">
+
+
+      <div class="form-grid">
+
+
+        <label>
+
+          Full name
+
+          <input
+            id="name"
+            type="text"
+            required>
+
+        </label>
+
+
+
+        <label>
+
+          Email address
+
+          <input
+            id="email"
+            type="email"
+            readonly>
+
+        </label>
+
+
+
+        <label>
+
+          Phone number
+
+          <input
+            id="phone"
+            type="tel"
+            required>
+
+        </label>
+
+
+
+        <label>
+
+          Institution
+
+          <input
+            id="institution"
+            type="text"
+            required
+            placeholder="Name of school or institution">
+
+        </label>
+
+
+
+        <label>
+
+          Department / course
+
+          <input
+            id="department"
+            type="text"
+            required
+            placeholder="e.g. Electrical Engineering">
+
+        </label>
+
+
+
+        <label>
+
+          Current level
+
+          <select id="level" required>
+
+            <option value="">Select level</option>
+
+            <option>100 Level</option>
+
+            <option>200 Level</option>
+
+            <option>300 Level</option>
+
+            <option>400 Level</option>
+
+            <option>500 Level</option>
+
+            <option>Graduate</option>
+
+            <option>Other</option>
+
+          </select>
+
+        </label>
+
+
+
+        <label>
+
+          State of residence
+
+          <input
+            id="state"
+            type="text"
+            required>
+
+        </label>
+
+
+
+        <label>
+
+          Preferred programme
+
+          <select id="programme" required>
+
+            <option value="">Choose programme</option>
+
+            <option>Embedded Systems Enthusiast</option>
+
+            <option>Electronics Engineering</option>
+
+            <option>Inverter Engineering</option>
+
+            <option>Solar Engineering</option>
+
+            <option>Practical Electronics</option>
+
+          </select>
+
+        </label>
+
+
+
+        <label class="full">
+
+          Previous technical experience
+
+          <textarea
+            id="experience"
+            rows="3"
+            placeholder="Tell us about any electronics, programming or engineering experience."></textarea>
+
+        </label>
+
+
+
+        <label class="full">
+
+          Why do you want to join this programme?
+
+          <textarea
+            id="reason"
+            rows="4"
+            required
+            placeholder="Briefly explain your interest and what you hope to learn."></textarea>
+
+        </label>
+
+
+      </div>
+
+
+
+      <!-- NOTICE -->
+
+      <div class="notice">
+
+        Please ensure your information is correct before submitting.
+
+        Submission does not automatically mean admission;
+        applications are reviewed by the GieTech Kano team.
+
+      </div>
+
+
+
+      <!-- SUBMIT BUTTON -->
+
+      <button
+        class="btn btn-primary"
+        type="submit">
+
+        Submit application
+
+      </button>
+
+
+
+      <div
+        id="message"
+        class="form-message"
+        role="status">
+
+      </div>
+
+
+    </form>
+
+
+  </main>
+
+
+  <script type="module" src="application.js"></script>
+
+</body>
+
+</html>

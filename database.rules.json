@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3')",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "applications": {
+      ".read": "auth != null && auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3'",
+      ".write": "auth != null && auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3')",
+        ".write": "auth != null && (auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3' || (auth.uid === $uid && ((!data.exists() && newData.child('status').val() === 'Pending') || (data.exists() && newData.child('status').val() === data.child('status').val()))))"
+      }
+    },
+    "announcements": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3'"
+    },
+    "studyMaterials": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.uid === 'LF1eV8LXZBZwHFW2kCpjr6VwlqJ3'"
+    }
+  }
+}

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | GieTech Kano Engineering Academy</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+:root {
+  --primary:#0756a5;
+  --background:#f4f7fb;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--background);
+  color:var(--text);
+}
+
+button,input,select {font:inherit}
+button {cursor:pointer}
+
+.dashboard {display:flex;min-height:100vh}
+
+.sidebar {
+  width:250px;
+  background:#082f5c;
+  color:white;
+  padding:25px 18px;
+  position:fixed;
+  height:100vh;
+  overflow-y:auto;
+}
+
+.brand {font-size:20px;font-weight:bold;margin-bottom:30px}
+.brand span {display:block;font-size:12px;font-weight:normal;margin-top:5px;color:#bfdbfe}
+
+.profile-box {
+  text-align:center;
+  padding:15px 5px 25px;
+  border-bottom:1px solid #31577e;
+}
+
+.profile-box img {
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+}
+
+.profile-box h3 {font-size:15px;margin-bottom:5px}
+.profile-box p {font-size:12px;color:#cbd5e1;overflow-wrap:anywhere}
+
+#photoURLInput {
+  width:100%;
+  padding:9px;
+  margin-top:10px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  font-size:12px;
+}
+
+.photo-label {
+  display:inline-block;
+  background:white;
+  color:var(--primary);
+  padding:8px 12px;
+  border:0;
+  border-radius:6px;
+  font-size:11px;
+  margin-top:8px;
+}
+
+.side-menu {margin-top:25px}
+
+.side-menu a,.side-menu button {
+  display:block;
+  width:100%;
+  text-align:left;
+  color:white;
+  text-decoration:none;
+  padding:13px;
+  border:0;
+  background:transparent;
+  border-radius:7px;
+  margin-bottom:7px;
+  font-size:14px;
+}
+
+.side-menu a:hover,.side-menu button:hover {background:#164b7e}
+.logout {margin-top:20px;background:#b91c1c!important}
+
+.main {
+  margin-left:250px;
+  width:calc(100% - 250px);
+  padding:25px;
+}
+
+.topbar {
+  background:white;
+  padding:17px 22px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:25px;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+
+.topbar h2 {font-size:19px;margin:0}
+.topbar-right {display:flex;align-items:center;gap:12px}
+
+#topStudentPhoto {
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+#studentEmail {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+.notification-button {
+  position:relative;
+  border:0;
+  background:#eff6ff;
+  padding:10px;
+  border-radius:8px;
+  font-size:19px;
+}
+
+#notificationCount {
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  background:red;
+  color:white;
+  border-radius:50%;
+  font-size:10px;
+  padding:3px 6px;
+}
+
+.welcome {margin-bottom:22px}
+.welcome h2 {margin-bottom:6px}
+.welcome p {color:var(--muted);font-size:14px}
+
+.card {
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  margin-bottom:22px;
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+
+.card h3 {margin-top:0;font-size:17px}
+
+.section-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.status-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.status-item {
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+}
+
+.status-item small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.status-item strong {font-size:14px}
+
+.status-badge {
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+  background:#fef3c7;
+  color:#92400e;
+}
+
+.status-accepted {background:#dcfce7;color:#166534}
+.status-rejected {background:#fee2e2;color:#991b1b}
+.status-under-review {background:#dbeafe;color:#1e40af}
+
+.primary-button {
+  background:var(--primary);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  font-size:13px;
+  margin-top:15px;
+}
+
+.primary-button:disabled {opacity:.5;cursor:not-allowed}
+
+.secondary-button {
+  background:#e2e8f0;
+  color:#1e293b;
+  border:0;
+  padding:10px 15px;
+  border-radius:7px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.form-group label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.form-group input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  outline:none;
+}
+
+.form-group input:focus {border-color:var(--primary)}
+.message {font-size:12px;margin-top:10px}
+
+.resource-filter-area {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:12px;
+  margin:20px 0;
+}
+
+.resource-filter-area input,.resource-filter-area select {
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4ef;
+  border-radius:9px;
+  background:white;
+  outline:none;
+}
+
+.resource-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.resource-card {
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+  background:white;
+  display:flex;
+  flex-direction:column;
+}
+
+.resource-card img {
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  background:#e2e8f0;
+}
+
+.resource-content {
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.resource-content h4 {margin:8px 0;font-size:15px}
+.resource-content p {font-size:12px;line-height:1.6;color:var(--muted)}
+.resource-type {color:var(--primary);font-size:11px;font-weight:bold}
+.resource-category {display:block;color:var(--primary);font-size:11px;margin-top:8px}
+
+.resource-availability {
+  display:inline-block;
+  padding:7px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  margin:8px 0;
+  width:fit-content;
+}
+
+.availability-academy {background:#dcfce7;color:#166534}
+.availability-students {background:#fff0d6;color:#92400e}
+
+.resource-link {
+  display:inline-block;
+  text-decoration:none;
+  background:var(--primary);
+  color:white;
+  text-align:center;
+  padding:10px;
+  border-radius:7px;
+  font-size:12px;
+  margin-top:auto;
+}
+
+.resource-empty {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  background:#f8fafc;
+  border-radius:8px;
+  grid-column:1/-1;
+}
+
+.announcement-item {
+  border-left:4px solid var(--primary);
+  background:#f8fafc;
+  padding:13px;
+  border-radius:6px;
+  margin-bottom:12px;
+}
+
+.announcement-item h4 {margin:0 0 7px;font-size:14px}
+.announcement-item p {font-size:13px;line-height:1.6;color:#475569}
+.announcement-item small {color:var(--muted);font-size:11px}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal-box {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  width:100%;
+  max-width:450px;
+}
+
+.modal-box h3 {margin-top:0}
+.modal-box p {line-height:1.7;font-size:14px}
+
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:20px;
+}
+
+@media(max-width:950px) {
+  .resource-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+
+  .dashboard {display:block}
+  .main {margin-left:0;width:100%;padding:15px}
+  .profile-box {display:block}
+  .side-menu {display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:10px}
+  .side-menu a,.side-menu button {font-size:12px;padding:10px}
+  .logout {margin-top:0}
+  .topbar {padding:13px}
+  .topbar h2 {font-size:15px}
+  .resource-grid,.resource-filter-area,.form-grid,.status-grid {grid-template-columns:1fr}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<aside class="sidebar">
+
+  <div class="brand">
+    GieTech Kano
+    <span>Engineering Academy</span>
+  </div>
+
+  <div class="profile-box">
+
+<img id="studentPhoto"
+  src="https://placehold.co/100x100?text=Student"
+  alt="Student Profile">
+
+<h3 id="sideStudentName">Student</h3>
+
+<p id="sideStudentEmail">Loading...</p>
+
+<input type="url"
+  id="photoURLInput"
+  placeholder="Paste HTTPS image URL">
+
+<button class="photo-label"
+  type="button"
+  id="savePhotoURL">
+  Save Photo
+</button>
+
+<p id="photoUploadMessage"></p>
+
+  </div>
+
+  <nav class="side-menu">
+    <a href="#overview">Dashboard</a>
+    <a href="#applicationSection">My Application</a>
+    <a href="#profileSection">My Profile</a>
+    <a href="#materialsSection">Learning Resources</a>
+    <a href="#announcementsSection">Announcements</a>
+    <button class="logout" id="logout" type="button">Sign Out</button>
+  </nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+  <h2>Student Dashboard</h2>
+
+  <div class="topbar-right">
+
+<button class="notification-button"
+  id="notificationBell"
+  type="button"
+  title="Notifications">
+  🔔
+  <span id="notificationCount" hidden>0</span>
+</button>
+
+<img id="topStudentPhoto"
+  src="https://placehold.co/100x100?text=Student"
+  alt="Profile">
+
+<span id="studentEmail">Loading...</span>
+
+  </div>
+
+</header>
+
+<section class="welcome" id="overview">
+
+  <h2 id="welcome">
+    Welcome to GieTech Kano Engineering Academy
+  </h2>
+
+  <p>
+    Manage your application, profile, announcements and learning resources.
+  </p>
+
+<small id="todayDate"></small>
+
+</section>
+
+<section class="card" id="applicationSection">
+
+  <h3>My Application</h3>
+
+  <p class="section-description">
+    View your admission application and current application status.
+  </p>
+
+  <div class="status-grid">
+
+<div class="status-item">
+  <small>Application Status</small>
+  <strong><span id="status" class="status-badge">Loading...</span></strong>
+  <p id="statusText" class="section-description"></p>
+</div>
+
+<div class="status-item">
+  <small>Selected Programme</small>
+  <strong id="programme">Not available</strong>
+</div>
+
+<div class="status-item">
+  <small>Submission Date</small>
+  <strong id="submitted">Not available</strong>
+</div>
+
+<div class="status-item">
+  <small>Account State</small>
+  <strong id="accountState">Active</strong>
+</div>
+
+  </div>
+
+  <h4>My Application Details</h4>
+
+  <div id="details" class="section-description">
+    Loading application details...
+  </div>
+
+  <button class="primary-button" id="editApplication" type="button">
+    Edit Application
+  </button>
+
+</section>
+
+<section class="card" id="profileSection">
+
+  <h3>My Student Profile</h3>
+
+  <p class="section-description">
+    Update your personal and academic information.
+  </p>
+
+  <form id="profileForm">
+
+<div class="form-grid">
+
+  <div class="form-group">
+    <label for="profileFullName">Full Name</label>
+    <input type="text" id="profileFullName" required>
+  </div>
+
+  <div class="form-group">
+    <label for="profilePhone">Phone Number</label>
+    <input type="tel" id="profilePhone">
+  </div>
+
+  <div class="form-group">
+    <label for="profileEmail">Email Address</label>
+    <input type="email" id="profileEmail" readonly>
+  </div>
+
+  <div class="form-group">
+    <label for="profileInstitution">Institution</label>
+    <input type="text" id="profileInstitution">
+  </div>
+
+  <div class="form-group">
+    <label for="profileDepartment">Department</label>
+    <input type="text" id="profileDepartment">
+  </div>
+
+  <div class="form-group">
+    <label for="profileLevel">Level</label>
+    <input type="text" id="profileLevel">
+  </div>
+
+  <div class="form-group">
+    <label for="profileState">State</label>
+    <input type="text" id="profileState">
+  </div>
+
+</div>
+
+<button class="primary-button" id="saveProfileButton" type="submit">
+  Save Profile
+</button>
+
+<p id="profileMessage" class="message"></p>
+
+  </form>
+
+</section>
+
+<section class="card">
+
+  <h3>Admission Letter</h3>
+
+  <p id="admissionMessage" class="section-description">
+    Your admission letter will be available after acceptance.
+  </p>
+
+  <button class="primary-button" id="downloadAdmission" type="button" disabled>
+    Print Admission Letter
+  </button>
+
+</section>
+
+<section class="card" id="materialsSection">
+
+  <h3>Learning Resources & Equipment Catalogue</h3>
+
+  <p class="section-description">
+    Explore equipment, components, practical kits, manuals,
+    video tutorials and project guides related to your programme.
+  </p>
+
+  <p>
+    <strong>Your Programme:</strong>
+    <span id="resourceProgramme">Loading...</span>
+  </p>
+
+  <div class="resource-filter-area">
+
+<input type="search"
+  id="resourceSearch"
+  placeholder="Search equipment, components or resources...">
+
+<select id="resourceAvailability">
+  <option value="All">All Availability</option>
+  <option value="Academy">Available at GieTech Academy</option>
+  <option value="Students">Students Can Obtain</option>
+</select>
+
+<select id="resourceType">
+  <option value="All">All Resource Types</option>
+  <option value="Equipment">Equipment</option>
+  <option value="Component">Component</option>
+  <option value="Practical Kit">Practical Kit</option>
+  <option value="PDF Manual">PDF Manual</option>
+  <option value="Video Tutorial">Video Tutorial</option>
+  <option value="Project Guide">Project Guide</option>
+</select>
+
+  </div>
+
+  <div id="studyMaterials" class="resource-grid">
+    <div class="resource-empty">Loading learning resources...</div>
+  </div>
+
+</section>
+
+<section class="card" id="announcementsSection">
+
+  <h3>Academy Announcements</h3>
+
+  <p class="section-description">
+    Important updates from GieTech Kano Engineering Academy.
+  </p>
+
+  <div id="announcements">
+    <p class="section-description">Loading announcements...</p>
+  </div>
+
+</section>
+
+<footer style="text-align:center;padding:20px;color:#64748b;font-size:12px">
+  © 2026 GieTech Kano Engineering Academy.
+  <br>
+  Engineering Innovation, Powering the Future.
+</footer>
+
+</main>
+</div>
+
+<div class="modal" id="notificationModal">
+
+  <div class="modal-box">
+
+<h3 id="popupNotificationTitle">Academy Notification</h3>
+
+<p id="notificationBadge"></p>
+
+<p id="popupNotificationMessage"></p>
+
+<small id="popupNotificationDate"></small>
+
+<div class="modal-actions">
+
+  <button class="secondary-button" id="notificationClose" type="button">
+    Close
+  </button>
+
+  <button class="primary-button" id="notificationOpen" type="button">
+    View Announcements
+  </button>
+
+</div>
+
+  </div>
+
+</div>
+
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
