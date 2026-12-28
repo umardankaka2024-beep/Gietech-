@@ -1,641 +1,1273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GieTech-IoT Kano</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GieTech Kano Engineering Academy — practical training, engineering resources and student support.">
+<title>GieTech Kano | Engineering Training Hub</title>
+<link rel="stylesheet" href="styles.css">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+:root{
+--hub-navy:#102b58;
+--hub-blue:#174b9b;
+--hub-purple:#8178dc;
+--hub-bg:#f0eff8;
+--hub-ink:#111827;
+--hub-muted:#64748b
 }
 
-html{
-    scroll-behavior:smooth;
+body.training-hub-home{
+margin:0;
+background:var(--hub-bg);
+color:var(--hub-ink);
+font-family:Inter,"Segoe UI",Arial,sans-serif
 }
 
-body{
-    background:#f5f7fb;
-    color:#222;
+.training-hub-home *{box-sizing:border-box}
+
+.hub-topbar{
+height:58px;
+background:#101b2b;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 max(4.5%,calc((100% - 1320px)/2));
+gap:20px
 }
 
-header{
-    position:fixed;
-    width:100%;
-    top:0;
-    left:0;
-    z-index:1000;
-    background:#07162d;
-    padding:15px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+.hub-brand{
+display:flex;
+align-items:center;
+gap:10px;
+color:#fff;
+text-decoration:none;
+font-weight:800
 }
 
-.logo{
-    color:white;
-    font-size:24px;
-    font-weight:700;
+.hub-brand-mark{
+width:34px;
+height:34px;
+border-radius:9px;
+background:#fff;
+color:#163d83;
+display:grid;
+place-items:center;
+font-size:21px;
+font-weight:900
 }
 
-nav{
-    display:flex;
-    gap:20px;
+.hub-brand small{
+display:block;
+color:#b9c9e8;
+font-size:8px;
+letter-spacing:1.6px;
+margin-top:2px
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:500;
-    transition:0.3s;
+.hub-top-search{
+max-width:430px;
+flex:1;
+position:relative
 }
 
-nav a:hover{
-    color:#00c6ff;
+.hub-top-search input{
+width:100%;
+border:0;
+border-radius:7px;
+background:#f6f8fc;
+padding:10px 15px 10px 37px;
+font-size:12px;
+outline:none
 }
 
-.hero{
-    min-height:100vh;
-    background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
-    url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1600&auto=format&fit=crop');
-    background-size:cover;
-    background-position:center;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:120px 20px 80px;
-    color:white;
+.hub-top-search span{
+position:absolute;
+left:13px;
+top:8px;
+color:#62728a
 }
 
-.hero-content h1{
-    font-size:55px;
-    margin-bottom:20px;
+.hub-top-links{
+display:flex;
+align-items:center;
+gap:20px;
+font-size:11px
 }
 
-.hero-content p{
-    max-width:750px;
-    margin:auto;
-    line-height:1.8;
-    margin-bottom:30px;
+.hub-top-links a{
+color:#e8efff;
+text-decoration:none
 }
 
-.btn{
-    display:inline-block;
-    padding:14px 30px;
-    background:#00bcd4;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
-    font-weight:600;
-    transition:0.3s;
+.hub-top-links a:hover{text-decoration:underline}
+
+.hub-top-links .hub-apply{
+background:#6ba8f0;
+color:#102b58;
+padding:10px 15px;
+border-radius:6px;
+font-weight:800
 }
 
-.btn:hover{
-    background:#0097a7;
-    transform:translateY(-2px);
+.hub-nav{
+height:48px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 max(4.5%,calc((100% - 1320px)/2));
+box-shadow:0 2px 10px #1c2e5010
 }
 
-section{
-    padding:90px 8%;
+.hub-nav nav{
+display:flex;
+gap:29px;
+align-items:center;
+height:100%
 }
 
-.section-title{
-    text-align:center;
-    font-size:40px;
-    margin-bottom:50px;
-    color:#07162d;
+.hub-nav nav a{
+height:100%;
+display:flex;
+align-items:center;
+color:#334155;
+text-decoration:none;
+font-size:11px;
+font-weight:700;
+border-bottom:3px solid transparent;
+padding-top:3px
 }
 
-.about-grid,
-.services,
-.projects,
-.updates{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
+.hub-nav nav a.active,
+.hub-nav nav a:hover{
+color:#16448e;
+border-color:#8178dc
 }
 
-.card,
-.project-card,
-.update-box,
-.contact-box,
-.admin-panel{
-    background:white;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+.hub-nav .hub-nav-right{
+display:flex;
+align-items:center;
+gap:14px;
+font-size:11px
 }
 
-.card,
-.project-card,
-.contact-box,
-.admin-panel{
-    padding:30px;
+.hub-nav-right a{
+color:#23416d;
+text-decoration:none;
+font-weight:700
 }
 
-.card h3,
-.project-card h3{
-    margin-bottom:15px;
-    color:#07162d;
+.hub-nav-right .hub-signin{
+border:1px solid #d9e1ef;
+padding:8px 14px;
+border-radius:6px
 }
 
-.card p,
-.project-card p{
-    line-height:1.7;
+.hub-hero{
+max-width:1320px;
+margin:20px auto 0;
+min-height:385px;
+border-radius:16px;
+overflow:hidden;
+position:relative;
+background:#eeedf8;
+display:grid;
+grid-template-columns:1.08fr .92fr;
+align-items:center;
+padding:45px 6%;
+isolation:isolate
 }
 
-.update-box img,
-.update-box video{
-    width:100%;
-    height:240px;
-    object-fit:cover;
+.hub-hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 2% 48%,#d4d9ff 0 9%,transparent 9.2%),
+radial-gradient(circle at 47% 95%,#c6c7f4 0 12%,transparent 12.2%),
+linear-gradient(105deg,#f7f6ff 0%,#eeedf9 56%,#dfe7ff 100%);
+z-index:-2
 }
 
-.update-content{
-    padding:20px;
+.hub-hero:after{
+content:"";
+position:absolute;
+right:0;
+top:0;
+width:48%;
+height:100%;
+background:
+linear-gradient(90deg,#eeedf900,#dce6ff55),
+url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85") center/cover;
+z-index:-1;
+opacity:.94;
+clip-path:ellipse(75% 85% at 72% 50%)
 }
 
-.about-image img{
-    width:100%;
-    border-radius:18px;
+.hub-hero-copy{
+max-width:520px;
+position:relative;
+z-index:1
 }
 
-.stats{
-    margin-top:40px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:20px;
+.hub-eyebrow{
+display:inline-flex;
+align-items:center;
+gap:7px;
+background:#fff;
+color:#234477;
+padding:8px 13px;
+border-radius:4px;
+font-size:10px;
+font-weight:800;
+letter-spacing:.8px
 }
 
-.stat-box{
-    background:#07162d;
-    color:white;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
+.hub-hero h1{
+font-size:clamp(34px,4.2vw,56px);
+line-height:1.08;
+letter-spacing:-1.7px;
+margin:19px 0 13px;
+color:#101827
 }
 
-.contact-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:30px;
+.hub-hero h1 span{color:#2458a7}
+
+.hub-hero p{
+font-size:13px;
+line-height:1.7;
+color:#46556c;
+max-width:420px;
+margin:0 0 22px
 }
 
-input,
-textarea{
-    width:100%;
-    padding:14px;
-    margin:10px 0;
-    border:1px solid #ccc;
-    border-radius:8px;
-    outline:none;
+.hub-hero-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap
 }
 
-button{
-    padding:14px 25px;
-    background:#07162d;
-    color:white;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:600;
+.hub-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+padding:12px 19px;
+border-radius:6px;
+font-size:11px;
+font-weight:800
 }
 
-button:hover{
-    background:#0c2852;
+.hub-button.primary{
+background:#163d83;
+color:white;
+box-shadow:0 5px 14px #153d8325
 }
 
-.hidden{
-    display:none;
+.hub-button.light{
+background:#fff;
+color:#1b3e77;
+border:1px solid #dce3f1
 }
 
-footer{
-    background:#07162d;
-    color:white;
-    text-align:center;
-    padding:25px;
+.hub-hero-aside{
+justify-self:end;
+align-self:end;
+background:#102e64eF;
+color:#fff;
+border:1px solid #ffffff45;
+border-radius:13px;
+padding:19px 22px;
+width:min(270px,100%);
+box-shadow:0 14px 35px #172b5430;
+margin-bottom:3px
 }
 
-.menu-btn{
-    display:none;
-    font-size:28px;
-    color:white;
-    cursor:pointer;
+.hub-hero-aside strong{
+font-size:14px;
+display:block;
+margin-bottom:6px
+}
+
+.hub-hero-aside p{
+font-size:10px;
+color:#d6e3ff;
+margin:0;
+line-height:1.6
+}
+
+.hub-shortcuts{
+max-width:1120px;
+margin:-34px auto 30px;
+position:relative;
+z-index:2;
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:12px;
+padding:0 15px
+}
+
+.hub-shortcut{
+background:#fff;
+min-height:88px;
+border-radius:12px;
+box-shadow:0 7px 22px #27395b13;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+text-decoration:none;
+color:#233a60;
+text-align:center;
+padding:12px 6px;
+transition:.2s
+}
+
+.hub-shortcut:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 25px #27395b20
+}
+
+.hub-shortcut i{
+font-style:normal;
+width:36px;
+height:36px;
+border-radius:10px;
+background:#f0f3ff;
+color:#244c97;
+display:grid;
+place-items:center;
+font-size:19px
+}
+
+.hub-shortcut:nth-child(2) i{
+background:#e9f8ef;
+color:#26935d
+}
+
+.hub-shortcut:nth-child(3) i{
+background:#f0edff;
+color:#7657bb
+}
+
+.hub-shortcut:nth-child(4) i{
+background:#fff4e8;
+color:#bd7a2d
+}
+
+.hub-shortcut b{
+font-size:10px;
+line-height:1.2
+}
+
+.hub-content{
+max-width:1320px;
+margin:0 auto;
+padding:0 25px 36px
+}
+
+.hub-two-col{
+display:grid;
+grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);
+gap:25px
+}
+
+.hub-section-title{
+display:flex;
+align-items:center;
+gap:10px;
+margin:0 0 17px;
+font-size:23px;
+letter-spacing:-.5px;
+color:#121827
+}
+
+.hub-section-title:before{
+content:"";
+width:5px;
+height:31px;
+background:#827be0;
+border-radius:5px
+}
+
+.hub-section-title.red:before{background:#ed6a75}
+
+.hub-upcoming-layout{
+display:grid;
+grid-template-columns:.9fr 1.1fr;
+gap:13px
+}
+
+.hub-calendar,
+.hub-event-list,
+.hub-action-card,
+.hub-resource-card,
+.hub-bookmark,
+.hub-feedback{
+background:#fff;
+border:1px solid #e8e8f0;
+border-radius:12px;
+box-shadow:0 4px 14px #23314d08
+}
+
+.hub-calendar{padding:18px}
+
+.hub-calendar-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:#293c5b;
+font-size:12px;
+font-weight:800;
+margin-bottom:16px
+}
+
+.hub-calendar-head button{
+border:0;
+background:transparent;
+color:#62728a;
+font-size:18px;
+cursor:pointer
+}
+
+.hub-calendar-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:5px;
+text-align:center
+}
+
+.hub-calendar-grid span{
+font-size:9px;
+color:#8a95a8;
+padding:7px 0
+}
+
+.hub-calendar-grid b{
+font-size:10px;
+font-weight:500;
+color:#4b5870;
+padding:8px 0;
+border-radius:6px
+}
+
+.hub-calendar-grid b.today{
+background:#173d80;
+color:#fff;
+font-weight:800
+}
+
+.hub-event-list{
+padding:12px;
+display:grid;
+gap:9px;
+align-content:start
+}
+
+.hub-event-filter{
+width:100%;
+border:1px solid #e5e9f0;
+background:#fbfcff;
+border-radius:6px;
+padding:8px;
+color:#58677c;
+font-size:10px
+}
+
+.hub-event{
+display:grid;
+grid-template-columns:39px 1fr auto;
+align-items:center;
+gap:10px;
+background:#f8f9fd;
+border-radius:7px;
+padding:10px
+}
+
+.hub-event-date{
+text-align:center;
+color:#183e80;
+font-weight:800;
+font-size:15px;
+border-right:1px solid #e0e5ef;
+padding-right:8px
+}
+
+.hub-event-date small{
+display:block;
+font-size:8px;
+color:#7e8ba0;
+margin-top:2px
+}
+
+.hub-event strong{
+display:block;
+font-size:10px;
+color:#273b5b
+}
+
+.hub-event p{
+font-size:9px;
+color:#8792a4;
+margin:4px 0 0
+}
+
+.hub-event a{
+background:#183d7b;
+color:white;
+text-decoration:none;
+font-size:8px;
+padding:6px 9px;
+border-radius:20px;
+white-space:nowrap
+}
+
+.hub-actions{
+display:grid;
+gap:10px
+}
+
+.hub-action-card{
+padding:15px 16px;
+border-left:4px solid #e96b7c
+}
+
+.hub-action-card:nth-child(2){border-left-color:#e8b45b}
+.hub-action-card:nth-child(3){border-left-color:#75a7df}
+
+.hub-action-card strong{
+font-size:11px;
+display:block;
+color:#24344e
+}
+
+.hub-action-card p{
+font-size:9px;
+color:#7d899a;
+margin:5px 0 0;
+line-height:1.5
+}
+
+.hub-resource-section{padding-top:38px}
+
+.hub-center-heading{
+text-align:center;
+margin:0 auto 24px
+}
+
+.hub-center-heading h2{
+font-size:25px;
+margin:0;
+color:#151d2c
+}
+
+.hub-center-heading span{
+display:block;
+width:120px;
+height:5px;
+background:#827be0;
+margin:11px auto 0;
+border-radius:5px
+}
+
+.hub-filter-pills{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:23px
+}
+
+.hub-filter-pills button{
+border:0;
+background:#fff;
+color:#35445d;
+padding:10px 20px;
+border-radius:25px;
+font-size:10px;
+font-weight:800;
+cursor:pointer
+}
+
+.hub-filter-pills button.active{
+background:#142f64;
+color:#fff
+}
+
+.hub-resources{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px
+}
+
+.hub-resource-card{
+overflow:hidden;
+transition:.2s
+}
+
+.hub-resource-card:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 25px #25395816
+}
+
+.hub-resource-card img{
+display:block;
+width:100%;
+height:145px;
+object-fit:cover
+}
+
+.hub-resource-card div{padding:15px}
+
+.hub-resource-card h3{
+font-size:13px;
+margin:0 0 7px;
+color:#1b355e
+}
+
+.hub-resource-card p{
+font-size:10px;
+line-height:1.55;
+color:#718096;
+margin:0 0 12px;
+min-height:47px
+}
+
+.hub-resource-card a{
+font-size:10px;
+color:#17458e;
+font-weight:800;
+text-decoration:none
+}
+
+.hub-lower-grid{
+display:grid;
+grid-template-columns:1.25fr .75fr;
+gap:24px;
+margin-top:36px
+}
+
+.hub-lower-title{
+font-size:22px;
+display:flex;
+align-items:center;
+gap:10px;
+margin:0 0 16px
+}
+
+.hub-lower-title:before{
+content:"";
+height:30px;
+width:5px;
+background:#827be0;
+border-radius:4px
+}
+
+.hub-bookmarks{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+
+.hub-bookmark{
+padding:14px 16px;
+display:flex;
+align-items:center;
+gap:11px;
+text-decoration:none;
+color:#233b60;
+font-size:11px;
+font-weight:800
+}
+
+.hub-bookmark span{
+font-size:18px;
+color:#173e82
+}
+
+.hub-feedback{padding:16px}
+
+.hub-feedback p{
+font-size:10px;
+color:#7c8798;
+margin:0 0 10px
+}
+
+.hub-feedback textarea{
+width:100%;
+min-height:85px;
+border:1px solid #d9deea;
+border-radius:6px;
+padding:10px;
+font:11px inherit;
+resize:vertical
+}
+
+.hub-feedback button{
+border:0;
+background:#153b7b;
+color:#fff;
+border-radius:5px;
+padding:9px 15px;
+margin-top:8px;
+font-size:10px;
+font-weight:800;
+cursor:pointer
+}
+
+.hub-footer{
+background:#101b2b;
+color:#c6d1e4;
+margin-top:35px;
+padding:28px max(5%,calc((100% - 1280px)/2));
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+font-size:10px
+}
+
+.hub-footer strong{color:#fff}
+
+.hub-footer a{
+color:#d8e5ff;
+text-decoration:none;
+margin-left:15px
 }
 
 @media(max-width:900px){
-
-nav{
-    position:absolute;
-    top:75px;
-    right:8%;
-    background:#07162d;
-    flex-direction:column;
-    width:220px;
-    padding:20px;
-    border-radius:10px;
-    display:none;
+.hub-hero{margin:14px 14px 0;min-height:340px}
+.hub-content{padding:0 16px 25px}
+.hub-two-col{grid-template-columns:1fr}
+.hub-actions{grid-template-columns:repeat(3,1fr)}
+.hub-resources{grid-template-columns:repeat(2,1fr)}
+.hub-shortcuts{grid-template-columns:repeat(4,1fr);margin-top:-20px}
+.hub-lower-grid{grid-template-columns:1fr 1fr}
 }
 
-nav.active{
-    display:flex;
+@media(max-width:600px){
+.hub-topbar{padding:0 13px;height:54px}
+.hub-top-search{display:none}
+.hub-top-links{gap:10px;font-size:9px}
+.hub-top-links a:nth-child(1),
+.hub-top-links a:nth-child(2){display:none}
+.hub-nav{padding:0 13px;height:45px}
+.hub-nav nav{gap:15px;overflow:auto}
+.hub-nav nav a{font-size:9px;white-space:nowrap}
+.hub-nav-right{display:none!important}
+.hub-hero{
+margin:10px 10px 0;
+min-height:370px;
+padding:27px 22px;
+grid-template-columns:1fr;
+align-items:start
 }
-
-.menu-btn{
-    display:block;
+.hub-hero:after{
+width:60%;
+height:52%;
+top:auto;
+bottom:0;
+opacity:.43;
+clip-path:none
 }
-
-.hero-content h1{
-    font-size:38px;
+.hub-hero h1{font-size:37px;max-width:330px}
+.hub-hero p{font-size:11px;max-width:310px}
+.hub-hero-aside{
+justify-self:start;
+align-self:end;
+margin-top:25px;
+width:220px;
+padding:12px
 }
-
-.section-title{
-    font-size:32px;
+.hub-shortcuts{
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+padding:0 10px;
+margin-top:-16px
 }
-.modal{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.7);
-    z-index:9999;
+.hub-shortcut{min-height:75px}
+.hub-shortcut b{font-size:8px}
+.hub-shortcut i{
+width:30px;
+height:30px;
+font-size:16px
 }
-
-.modal-content{
-    background:white;
-    width:90%;
-    max-width:400px;
-    margin:100px auto;
-    padding:30px;
-    border-radius:15px;
-    position:relative;
+.hub-content{padding:0 12px 20px}
+.hub-section-title{font-size:19px}
+.hub-upcoming-layout{grid-template-columns:1fr}
+.hub-actions{grid-template-columns:1fr}
+.hub-resources{
+grid-template-columns:1fr 1fr;
+gap:9px
 }
-
-.close-btn{
-    position:absolute;
-    right:15px;
-    top:10px;
-    font-size:25px;
-    cursor:pointer;
+.hub-resource-card img{height:105px}
+.hub-resource-card div{padding:10px}
+.hub-resource-card h3{font-size:11px}
+.hub-resource-card p{font-size:9px;min-height:65px}
+.hub-center-heading h2{font-size:21px}
+.hub-filter-pills{gap:6px}
+.hub-filter-pills button{
+padding:8px 12px;
+font-size:9px
 }
-
+.hub-lower-grid{grid-template-columns:1fr}
+.hub-bookmark{
+padding:12px;
+font-size:10px
+}
+.hub-footer{
+padding:22px 14px;
+display:block;
+line-height:1.7
+}
+.hub-footer div:last-child{margin-top:8px}
+.hub-footer a{margin:0 12px 0 0}
 }
 </style>
 </head>
-<body>
 
-<header>
-    <div class="logo">GieTech-IoT Kano</div>
+<body class="training-hub-home">
 
-    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+<header class="hub-topbar">
+  <a class="hub-brand" href="index.html">
+    <span class="hub-brand-mark">G</span>
+    <span>GieTech Kano<small>ENGINEERING TRAINING HUB</small></span>
+  </a>
 
-    <nav id="navMenu">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="#updates">Updates</a>
-    <a href="#contact">Contact</a>
-    <a href="#" onclick="openAdminModal()">Admin</a>
-</nav>
+  <div class="hub-top-search">
+    <span>⌕</span>
+    <input type="search" id="hubSearch"
+    placeholder="Search programmes, resources and more..."
+    aria-label="Search the training hub">
+  </div>
+
+  <div class="hub-top-links">
+    <a href="https://wa.me/2348103391740" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.youtube.com/@GieTech_Kano" target="_blank" rel="noopener">YouTube</a>
+    <a href="about.html">About</a>
+    <a href="login.html">Student Login</a>
+    <a class="hub-apply" href="register.html">Apply Now ↗</a>
+  </div>
 </header>
 
-<section class="hero" id="home">
-    <div class="hero-content">
-        <h1>Professional Solar & Inverter Engineering</h1>
-        <p>
-            GieTech-IoT Kano provides inverter repairs, solar installations,
-            battery maintenance, IoT systems, and embedded engineering solutions.
-        </p>
+<div class="hub-nav">
+  <nav aria-label="Main navigation">
+    <a class="active" href="index.html">Home</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#upcoming">Training</a>
+    <a href="#resources">Resources</a>
+    <a href="about.html">About Academy</a>
+  </nav>
 
-        <a href="#contact" class="btn">Get In Touch</a>
+  <div class="hub-nav-right">
+    <a href="login.html" class="hub-signin">Student Sign In</a>
+    <a href="register.html">Create Account →</a>
+  </div>
+</div>
+
+<section class="hub-hero">
+  <div class="hub-hero-copy">
+    <span class="hub-eyebrow">⚙ GIETECH KANO · TRAINING HUB</span>
+
+    <h1>How can we help you <span>build the future?</span></h1>
+
+    <p>
+      Welcome to GieTech Kano Engineering Academy.
+      Your central place for practical training, engineering programmes,
+      learning resources and student support.
+    </p>
+
+    <div class="hub-hero-actions">
+      <a class="hub-button primary" href="register.html">Apply for Training ↗</a>
+      <a class="hub-button light" href="login.html">Student Portal</a>
     </div>
+  </div>
+
+  <div class="hub-hero-aside">
+    <strong>Learn. Build. Innovate.</strong>
+    <p>Develop practical skills in embedded systems, electronics, renewable energy and engineering technology.</p>
+  </div>
 </section>
 
-<section id="about">
-    <h2 class="section-title">About Us</h2>
+<div class="hub-shortcuts" aria-label="Training hub shortcuts">
+  <a class="hub-shortcut" href="https://wa.me/2348103391740" target="_blank" rel="noopener">
+    <i>☏</i><b>Student Support</b>
+  </a>
 
-    <div class="about-grid">
+  <a class="hub-shortcut" href="#programmes">
+    <i>▣</i><b>Training Programmes</b>
+  </a>
+
+  <a class="hub-shortcut" href="Resources.html">
+    <i>▤</i><b>Learning Resources</b>
+  </a>
+
+  <a class="hub-shortcut" href="about.html">
+    <i>◇</i><b>Academy Guide</b>
+  </a>
+
+  <a class="hub-shortcut" href="#upcoming">
+    <i>♧</i><b>Training Updates</b>
+  </a>
+
+  <a class="hub-shortcut" href="login.html">
+    <i>▦</i><b>Student Dashboard</b>
+  </a>
+
+  <a class="hub-shortcut" href="https://www.youtube.com/@GieTech_Kano" target="_blank" rel="noopener">
+    <i>▷</i><b>Video Guides</b>
+  </a>
+</div>
+
+<main class="hub-content">
+
+  <section class="hub-two-col" id="upcoming">
+
+    <div>
+      <h2 class="hub-section-title">Upcoming Training</h2>
+
+      <div class="hub-upcoming-layout">
+
+        <div class="hub-calendar">
+          <div class="hub-calendar-head">
+            <button type="button" id="prevMonth">‹</button>
+            <span id="calendarMonth">Training calendar</span>
+            <button type="button" id="nextMonth">›</button>
+          </div>
+
+          <div class="hub-calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="hub-event-list">
+
+          <select class="hub-event-filter" id="eventFilter">
+            <option value="all">All training programmes</option>
+            <option>Embedded Systems</option>
+            <option>Electronics Engineering</option>
+            <option>Solar Engineering</option>
+            <option>Inverter Engineering</option>
+          </select>
+
+          <article class="hub-event">
+            <div class="hub-event-date">01<small>JUL</small></div>
+            <div>
+              <strong>Embedded Systems Training</strong>
+              <p>Arduino · ESP32 · Sensors</p>
+            </div>
+            <a href="register.html?programme=Embedded%20Systems%20Enthusiast">Apply</a>
+          </article>
+
+          <article class="hub-event">
+            <div class="hub-event-date">08<small>JUL</small></div>
+            <div>
+              <strong>Electronics Engineering</strong>
+              <p>Circuit design · Testing</p>
+            </div>
+            <a href="register.html?programme=Electronics%20Engineering">Apply</a>
+          </article>
+
+          <article class="hub-event">
+            <div class="hub-event-date">15<small>JUL</small></div>
+            <div>
+              <strong>Solar & Inverter Training</strong>
+              <p>Power systems · Installation</p>
+            </div>
+            <a href="register.html?programme=Solar%20Engineering">Apply</a>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <h2 class="hub-section-title red">Action Required</h2>
+
+      <div class="hub-actions">
+        <article class="hub-action-card">
+          <strong>New Student? Create Your Account</strong>
+          <p>Register on the portal before submitting your training application.</p>
+        </article>
+
+        <article class="hub-action-card">
+          <strong>Complete Your Application</strong>
+          <p>Provide your details and select the programme you want to study.</p>
+        </article>
+
+        <article class="hub-action-card">
+          <strong>Track Your Application</strong>
+          <p>Sign in to see whether your application is pending, under review or accepted.</p>
+        </article>
+      </div>
+    </aside>
+
+  </section>
+
+  <section class="hub-resource-section" id="programmes">
+
+    <div class="hub-center-heading">
+      <h2>Explore Training Programmes</h2>
+      <span></span>
+    </div>
+
+    <div class="hub-filter-pills" id="programmeFilters">
+      <button class="active" data-filter="all">All Programmes</button>
+      <button data-filter="embedded">Embedded Systems</button>
+      <button data-filter="electronics">Electronics</button>
+      <button data-filter="energy">Energy Engineering</button>
+    </div>
+
+    <div class="hub-resources" id="hubProgrammeCards">
+
+      <article class="hub-resource-card" data-category="embedded">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Microcontroller circuit board">
         <div>
-            <h2 style="margin-bottom:20px; color:#07162d;">Reliable Engineering Solutions</h2>
-
-            <p style="line-height:1.9;">
-                GieTech-IoT Kano specializes in solar energy systems,
-                inverter repairs, embedded systems, and electrical engineering services.
-                We focus on professional quality, affordable solutions, and modern technology.
-            </p>
-
-            <div class="stats">
-                <div class="stat-box">
-                    <h2>100+</h2>
-                    <p>Projects</p>
-                </div>
-
-                <div class="stat-box">
-                    <h2>24/7</h2>
-                    <p>Support</p>
-                </div>
-
-                <div class="stat-box">
-                    <h2>5★</h2>
-                    <p>Service Quality</p>
-                </div>
-            </div>
+          <h3>Embedded Systems</h3>
+          <p>Arduino, ESP32, sensors, microcontrollers and intelligent automation projects.</p>
+          <a href="register.html?programme=Embedded%20Systems%20Enthusiast">Explore programme →</a>
         </div>
+      </article>
 
-        <div class="about-image">
-            <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?q=80&w=1200&auto=format&fit=crop">
+      <article class="hub-resource-card" data-category="electronics">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Electronics engineering workshop">
+        <div>
+          <h3>Electronics Engineering</h3>
+          <p>Electronic components, circuit design, troubleshooting and PCB fundamentals.</p>
+          <a href="register.html?programme=Electronics%20Engineering">Explore programme →</a>
         </div>
-    </div>
-</section>
+      </article>
 
-<section id="services">
-    <h2 class="section-title">Our Services</h2>
-
-    <div class="services">
-
-        <div class="card">
-            <h3>⚡ Inverter Repair</h3>
-            <p>Professional diagnosis and repair for damaged inverter systems.</p>
+      <article class="hub-resource-card" data-category="energy">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="Solar panels">
+        <div>
+          <h3>Solar Engineering</h3>
+          <p>Solar PV design, system sizing, charge controllers and installation practice.</p>
+          <a href="register.html?programme=Solar%20Engineering">Explore programme →</a>
         </div>
+      </article>
 
-        <div class="card">
-            <h3>☀ Solar Installation</h3>
-            <p>Complete solar power setup for homes, offices, and businesses.</p>
+      <article class="hub-resource-card" data-category="energy">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Electrical engineering equipment">
+        <div>
+          <h3>Inverter Engineering</h3>
+          <p>Inverter construction, power electronics, servicing and fault diagnosis.</p>
+          <a href="register.html?programme=Inverter%20Engineering">Explore programme →</a>
         </div>
-
-        <div class="card">
-            <h3>🔋 Battery Maintenance</h3>
-            <p>Battery testing, replacement, maintenance, and optimization services.</p>
-        </div>
-
-        <div class="card">
-            <h3>💻 Embedded Systems</h3>
-            <p>Microcontroller programming and IoT engineering solutions.</p>
-        </div>
+      </article>
 
     </div>
-</section>
+  </section>
 
-<section id="projects">
-    <h2 class="section-title">Recent Projects</h2>
+  <section class="hub-lower-grid" id="resources">
 
-    <div class="projects">
+    <div>
+      <h2 class="hub-lower-title">Student Quick Links</h2>
 
-        <div class="project-card">
-            <h3>Solar Power Installation</h3>
-            <p>Installed a complete solar energy backup system for residential use.</p>
-        </div>
-
-        <div class="project-card">
-            <h3>Inverter Board Repair</h3>
-            <p>Repaired damaged inverter control systems and improved performance.</p>
-        </div>
-
-        <div class="project-card">
-            <h3>IoT Monitoring System</h3>
-            <p>Designed a smart monitoring solution using embedded technology.</p>
-        </div>
-
-    </div>
-</section>
-
-<section id="updates">
-    <h2 class="section-title">Latest Updates</h2>
-
-    <div class="updates" id="updatesContainer">
-
-        <div class="update-box">
-            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1200&auto=format&fit=crop">
-
-            <div class="update-content">
-                <h3>New Solar Project</h3>
-                <p>Successfully completed a solar installation and inverter setup.</p>
-            </div>
-        </div>
-
+      <div class="hub-bookmarks">
+        <a class="hub-bookmark" href="register.html"><span>＋</span> Create Student Account</a>
+        <a class="hub-bookmark" href="login.html"><span>🎓</span> Student Dashboard</a>
+        <a class="hub-bookmark" href="login.html"><span>▣</span> Application Status</a>
+        <a class="hub-bookmark" href="about.html"><span>▤</span> Academy Information</a>
+      </div>
     </div>
 
+    <div>
+      <h2 class="hub-lower-title">Contact & Feedback</h2>
 
-    <div class="admin-panel hidden" id="adminBox" style="margin-top:30px;">
-        <h2 style="margin-bottom:20px;">Add New Update</h2>
+      <form class="hub-feedback" id="feedbackForm">
+        <p>Have a question or suggestion? Send a message directly to the academy.</p>
 
-        <input type="text" id="title" placeholder="Update Title">
-        <textarea id="desc" placeholder="Update Description"></textarea>
-        <input type="file" id="file">
+        <textarea id="feedbackMessage" required placeholder="Write your message to GieTech Kano..."></textarea>
 
-        <button onclick="addUpdate()">Publish Update</button>
-        <button onclick="logout()"
-style="background:red;margin-top:10px;">
-    Logout
-</button>
+        <button type="submit">Send via WhatsApp ↗</button>
+      </form>
     </div>
-</section>
 
-<section id="contact">
-    <h2 class="section-title">Contact Us</h2>
+  </section>
 
-    <div class="contact-grid">
+</main>
 
-        <div class="contact-box">
-            <h3 style="margin-bottom:20px;">Contact Information</h3>
+<footer class="hub-footer">
 
-            <p><strong>Phone:</strong> +2348103391740</p>
-            <br>
-            <p><strong>Email:</strong> gietechkano@gmail.com</p>
-            <br>
-            <p><strong>Location:</strong> Kano, Nigeria</p>
-        </div>
+  <div>
+    <strong>GieTech Kano Engineering Academy</strong><br>
+    Engineering Innovation, Powering the Future.
+  </div>
 
-        <div class="contact-box">
-            <h3 style="margin-bottom:20px;">Send WhatsApp Message</h3>
+  <div>
+    <a href="https://wa.me/2348103391740" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:gietechkano@gmail.com">Email</a>
+    <a href="https://www.youtube.com/@GieTech_Kano" target="_blank" rel="noopener">YouTube: GieTech_Kano</a>
+  </div>
 
-            <input type="text" id="waMsg" placeholder="Type your message">
+  <div>
+    © <span id="hubYear"></span> GieTech Kano. All rights reserved.
+  </div>
 
-            <button onclick="sendWhatsApp()">Send WhatsApp</button>
-        </div>
-
-    </div>
-</section>
-
-<footer>
-    © 2026 GieTech-IoT Kano | Designed by Engr Umar Dankaka
 </footer>
 
 <script>
-    
-    let isAdmin = false;
-    
-function openAdminModal(){
-    document.getElementById('adminModal').style.display='block';
-}
 
-function closeAdminModal(){
-    document.getElementById('adminModal').style.display='none';
-}
+// Display current year
+document.getElementById('hubYear').textContent =
+new Date().getFullYear();
 
-function deleteUpdate(btn){
+// Interactive calendar
+let shownMonth = new Date();
 
-    if(confirm('Delete this update?')){
+const monthLabel = document.getElementById('calendarMonth');
+const grid = document.getElementById('calendarGrid');
 
-        btn.closest('.update-box').remove();
-    }
-}
-function toggleMenu(){
-    document.getElementById('navMenu').classList.toggle('active');
-}
+function drawCalendar(){
 
-function login(){
+const y = shownMonth.getFullYear();
+const m = shownMonth.getMonth();
 
-    let user = document.getElementById('username').value;
-    let pass = document.getElementById('password').value;
+const first = new Date(y,m,1).getDay();
+const days = new Date(y,m+1,0).getDate();
 
-    if(user === 'admin' && pass === '12345'){
-    isAdmin = true;
-
-        alert('Login Successful');
-        
-
-       closeAdminModal();
-
-document.getElementById('adminBox')
-.classList.remove('hidden');
-
-document.getElementById('adminBox')
-.scrollIntoView({
-    behavior:'smooth'
+monthLabel.textContent =
+shownMonth.toLocaleDateString(undefined,{
+month:'long',
+year:'numeric'
 });
-       
-    }
-    else{
-        alert('Incorrect Login Details');
-    }
-}                    
-      
 
-function addUpdate(){
+grid.innerHTML = '';
 
-    let title = document.getElementById('title').value;
-    let desc = document.getElementById('desc').value;
-    let file = document.getElementById('file').files[0];
+['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{
+const s = document.createElement('span');
+s.textContent = d;
+grid.appendChild(s);
+});
 
-    if(!title || !desc || !file){
-        alert('Please fill all fields');
-        return;
-    }
-
-    let reader = new FileReader();
-
-    reader.onload = function(e){
-
-        let box = document.createElement('div');
-        box.className = 'update-box';
-
-        let media = '';
-
-        if(file.type.startsWith('image')){
-            media = `<img src="${e.target.result}">`;
-        }else{
-            media = `<video controls><source src="${e.target.result}"></video>`;
-        }
-
-              box.innerHTML = `
-    ${media}
-    <div class="update-content">
-        <h3>${title}</h3>
-        <p>${desc}</p>
-
-        ${isAdmin ? `
-        <button class="delete-btn"
-        onclick="deleteUpdate(this)"
-        style="margin-top:15px;background:red;">
-        Delete
-        </button>
-        ` : ''}
-
-    </div>
-`;
-
-function deleteUpdate(btn){
-
-    if(confirm('Delete this update?')){
-
-        btn.closest('.update-box').remove();
-    }
-}
-        document.getElementById('updatesContainer').prepend(box);
-
-        document.getElementById('title').value='';
-        document.getElementById('desc').value='';
-        document.getElementById('file').value='';
-
-    }
-
-    reader.readAsDataURL(file);
+for(let i=0;i<first;i++){
+const b = document.createElement('b');
+b.textContent = '';
+grid.appendChild(b);
 }
 
-function sendWhatsApp(){
+for(let d=1;d<=days;d++){
 
-    let msg = document.getElementById('waMsg').value;
-    if(!msg){
-        alert("please type a message before sending");
-        return;
-    }
+const b = document.createElement('b');
+b.textContent = d;
 
-    let phone = '2348103391740';
+const now = new Date();
 
-    let url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
-
-    window.open(url,'_blank');
+if(
+d===now.getDate() &&
+m===now.getMonth() &&
+y===now.getFullYear()
+){
+b.className = 'today';
 }
 
-function logout(){
-
-    isAdmin = false;
-
-    document.getElementById('adminBox')
-    .classList.add('hidden');
-
-    document.querySelectorAll('.delete-btn').forEach(btn=>{
-        btn.remove();
-    });
-
-    alert('Logged Out Successfully');
+grid.appendChild(b);
 }
-function deleteUpdate(btn){
-    if(confirm("Delete this update?")){
-        btn.closest('.update-box').remove();
-    }
+
 }
+
+document.getElementById('prevMonth').onclick = ()=>{
+shownMonth.setMonth(shownMonth.getMonth()-1);
+drawCalendar();
+};
+
+document.getElementById('nextMonth').onclick = ()=>{
+shownMonth.setMonth(shownMonth.getMonth()+1);
+drawCalendar();
+};
+
+drawCalendar();
+
+// Programme category filters
+const programmeCards = [
+...document.querySelectorAll('.hub-resource-card')
+];
+
+document.querySelectorAll('#programmeFilters button')
+.forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+document.querySelectorAll('#programmeFilters button')
+.forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+const f = btn.dataset.filter;
+
+programmeCards.forEach(card=>{
+
+card.hidden = !(
+f==='all' ||
+card.dataset.category===f
+);
+
+});
+
+});
+
+});
+
+// Homepage search
+document.getElementById('hubSearch')
+.addEventListener('input',e=>{
+
+const term = e.target.value.toLowerCase().trim();
+
+programmeCards.forEach(card=>{
+
+card.hidden =
+!card.textContent.toLowerCase().includes(term);
+
+});
+
+});
+
+// Training filter
+document.getElementById('eventFilter')
+.addEventListener('change',e=>{
+
+const val = e.target.value.toLowerCase();
+
+document.querySelectorAll('.hub-event')
+.forEach((card,i)=>{
+
+const match =
+val==='all' ||
+card.textContent.toLowerCase().includes(val.split(' ')[0]) ||
+(val==='solar engineering' && i===2) ||
+(val==='inverter engineering' && i===2);
+
+card.hidden = !match;
+
+});
+
+});
+
+// WhatsApp feedback form
+document.getElementById('feedbackForm')
+.addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const message =
+document.getElementById('feedbackMessage').value.trim();
+
+if(!message)return;
+
+window.open(
+'https://wa.me/2348103391740?text='+
+encodeURIComponent(
+'Hello GieTech Kano, I have an enquiry/feedback:\n\n'+message
+),
+'_blank'
+);
+
+});
 
 </script>
-<div class="modal" id="adminModal">
-
-    <div class="modal-content">
-
-        <span class="close-btn" onclick="closeAdminModal()">&times;</span>
-
-        <h2 style="margin-bottom:20px;">Admin Login</h2>
-
-        <input type="text" id="username" placeholder="Username">
-
-        <input type="password" id="password" placeholder="Password">
-
-        <button onclick="login()">Login</button>
-
-    </div>
-
-</div>
 
 </body>
 </html>
